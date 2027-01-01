@@ -1,8 +1,6 @@
 name: Import FAIR ARENA 3D fighters
 on:
   push:
-    paths:
-      - ".github/workflows/import-fair-arena-models.yml"
   workflow_dispatch:
 permissions:
   contents: write
