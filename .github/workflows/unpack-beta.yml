@@ -28,3 +28,5 @@ jobs:
           git push
 
 # Trigger extraction workflow
+
+# Retry extraction on latest branch head
