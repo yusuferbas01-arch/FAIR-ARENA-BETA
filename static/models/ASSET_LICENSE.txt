@@ -1,0 +1,7 @@
+FAIR ARENA character assets
+
+KnightCaptain.glb and Priestess.glb
+Source: Gobkit Free Character Pack Vol.3
+License: CC0 1.0 Universal (public domain)
+Source catalogue: https://gobkit.com/api/free
+The models are included under the CC0 dedication.
