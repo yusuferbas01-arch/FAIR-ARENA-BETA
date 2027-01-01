@@ -1,6 +1,8 @@
 name: Import FAIR ARENA 3D fighters
 on:
   push:
+    paths:
+      - ".github/workflows/import-fair-arena-models.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,22 +30,30 @@ jobs:
           filename, path, repo, token = sys.argv[1:]
           with open(filename, "rb") as f:
               encoded = base64.b64encode(f.read()).decode("ascii")
-          body = json.dumps({
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + token,
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json"
+          }
+          api = "https://api.github.com/repos/" + repo + "/contents/" + path
+          try:
+              get_req = urllib.request.Request(api + "?ref=main", headers=headers)
+              with urllib.request.urlopen(get_req, timeout=60) as response:
+                  old = json.load(response)
+              existing_sha = old.get("sha")
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              existing_sha = None
+          payload = {
               "message": "Import rigged FAIR ARENA asset: " + os.path.basename(filename),
               "content": encoded,
               "branch": "main"
-          }).encode()
-          req = urllib.request.Request(
-              "https://api.github.com/repos/" + repo + "/contents/" + path,
-              data=body,
-              headers={
-                  "Accept": "application/vnd.github+json",
-                  "Authorization": "Bearer " + token,
-                  "X-GitHub-Api-Version": "2022-11-28",
-                  "Content-Type": "application/json"
-              },
-              method="PUT"
-          )
+          }
+          if existing_sha:
+              payload["sha"] = existing_sha
+          req = urllib.request.Request(api, data=json.dumps(payload).encode(), headers=headers, method="PUT")
           with urllib.request.urlopen(req, timeout=90) as response:
               result = json.load(response)
           print(result["content"]["path"] + " committed")
