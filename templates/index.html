@@ -73,15 +73,102 @@ repeating-linear-gradient(90deg,transparent 0 9%,#d5efbd0b 9.2% 9.5%,transparent
 .foot{color:#7da99a}
 @media(min-width:600px){.arena .left{left:20%}.arena .right{right:20%}}
 @media(max-width:420px){.arena .fighter{width:90px}.arena .avatar{transform:scale(.88);transform-origin:bottom center}.arena .left{left:4%}.arena .right{right:4%}}
+
+/* ECLIPSE VISUAL UPGRADE — layered arena, living fighters, spell choreography */
+.eclipse-arena{height:clamp(390px,78vw,520px)!important;background:
+ radial-gradient(ellipse at 50% 39%,#d9f8d355 0 2%,transparent 22%),
+ radial-gradient(ellipse at 50% 74%,#73dba02b 0 2%,transparent 48%),
+ linear-gradient(180deg,#071a2c 0%,#16394b 27%,#315e59 53%,#173b32 74%,#091b20 100%)!important;
+ box-shadow:inset 0 0 80px #020b16cc,inset 0 -65px 70px #04100ecc,0 18px 45px #000b!important}
+.eclipse-arena:before{z-index:1;inset:42% -10% -20%;transform:perspective(300px) rotateX(54deg);transform-origin:top;background:
+ radial-gradient(ellipse at 50% 0,#d7f7bb33,transparent 65%),
+ repeating-linear-gradient(90deg,#d2ffdd12 0 1px,transparent 1px 52px),
+ repeating-linear-gradient(0deg,#d2ffdd12 0 1px,transparent 1px 42px),
+ radial-gradient(ellipse at 50% 50%,#7fd99b22,transparent 67%)!important}
+.eclipse-arena:after{content:"E C L I P S E  ·  ANCIENT GROVE";z-index:8;top:13px;font-size:9px;letter-spacing:4px;color:#d8ffe8}
+.sky-orb{position:absolute;z-index:0;left:calc(50% - 42px);top:13%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#f3fff0,#a9e7ca 28%,#5ab7a7 58%,#1e5964 72%,transparent 74%);box-shadow:0 0 22px #b3ffdcaa,0 0 70px #74e8c477;animation:orbPulse 5s ease-in-out infinite}
+.canopy{position:absolute;z-index:1;top:7%;width:30%;height:52%;opacity:.9;filter:drop-shadow(0 12px 14px #020c12)}
+.canopy-left{left:-3%;background:radial-gradient(ellipse at 22% 25%,#4d9670 0 12%,transparent 13%),radial-gradient(ellipse at 50% 18%,#28664f 0 23%,transparent 24%),radial-gradient(ellipse at 30% 54%,#164b40 0 35%,transparent 36%);clip-path:polygon(0 0,100% 0,76% 100%,0 82%)}
+.canopy-right{right:-3%;background:radial-gradient(ellipse at 80% 25%,#659a6a 0 12%,transparent 13%),radial-gradient(ellipse at 50% 18%,#28664f 0 23%,transparent 24%),radial-gradient(ellipse at 70% 54%,#164b40 0 35%,transparent 36%);clip-path:polygon(0 0,100% 0,100% 82%,24% 100%)}
+.ruin{position:absolute;z-index:1;bottom:31%;width:13%;height:31%;opacity:.75;background:linear-gradient(90deg,#172d32,#668078 35%,#263e3c 70%,#10252a);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 10px #000)}
+.ruin:after{content:"";position:absolute;left:22%;top:13%;width:56%;height:70%;border:3px solid #a7d3ad55;border-bottom:0;border-radius:45% 45% 0 0}
+.ruin-left{left:17%}.ruin-right{right:17%;transform:scale(.8);transform-origin:bottom}
+.ground-rune{position:absolute;z-index:1;left:50%;bottom:5%;width:64%;height:26%;transform:translateX(-50%) perspective(160px) rotateX(55deg);border:2px solid #a4ffd04a;border-radius:50%;box-shadow:0 0 24px #65e6ad44,inset 0 0 24px #65e6ad22}
+.ground-rune:before,.ground-rune:after{content:"";position:absolute;inset:14%;border:1px solid #b6ffda55;border-radius:50%;transform:rotate(24deg)}
+.ground-rune:after{transform:rotate(-24deg);inset:27%}
+.mist{position:absolute;z-index:2;left:-20%;width:140%;height:22%;border-radius:50%;background:linear-gradient(90deg,transparent,#a8e8c51a 35%,#d0ffe022 50%,transparent 75%);filter:blur(15px);pointer-events:none}
+.mist-one{bottom:29%;animation:mistDrift 14s linear infinite}.mist-two{bottom:43%;opacity:.55;animation:mistDrift 19s linear infinite reverse}
+.embers{position:absolute;z-index:2;inset:25% 0 0;pointer-events:none;background-image:radial-gradient(circle,#e5ffbd 0 1px,transparent 2px),radial-gradient(circle,#8dffcf 0 1px,transparent 2px);background-size:87px 103px,131px 147px;background-position:12px 18px,52px 66px;opacity:.45;animation:emberRise 9s linear infinite}
+.eclipse-arena .fighter{bottom:48px!important;width:122px!important;z-index:5!important;filter:drop-shadow(0 17px 11px #020a0dcc)!important}
+.eclipse-arena .avatar{height:166px!important;width:100px!important;animation:idleBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.eclipse-arena .head{left:34px!important;width:32px!important;height:34px!important;background:linear-gradient(135deg,#ffe3c6,#c78c72)!important;box-shadow:inset -5px -4px 0 #81594e,0 0 8px #ffe4c455!important}
+.eclipse-arena .head:before{left:-7px!important;top:-9px!important;width:42px!important;height:24px!important;background:linear-gradient(135deg,#e6f3e8,#8db8a7 65%,#426a68)!important;filter:drop-shadow(0 3px 2px #07151b)}
+.eclipse-arena .torso{top:34px!important;left:21px!important;width:58px!important;height:75px!important;background:linear-gradient(90deg,#102b40,#5b9a9c 34%,#d2e9d2 48%,#326b70 58%,#102b40)!important;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)!important}
+.eclipse-arena .torso:before{content:"";position:absolute;left:-10px;top:8px;width:23px;height:39px;background:linear-gradient(90deg,#203e51,#8ab9b0);clip-path:polygon(35% 0,100% 10%,80% 100%,0 72%);border-radius:8px}
+.eclipse-arena .torso:after{content:"";position:absolute;right:-8px;top:9px;width:22px;height:40px;background:linear-gradient(90deg,#8ab9b0,#1b3948);clip-path:polygon(0 10%,65% 0,100% 72%,20% 100%);border-radius:8px}
+.eclipse-arena .right .torso{background:linear-gradient(90deg,#3b192b,#9b464c 34%,#f0b17d 48%,#873e46 58%,#351b2d)!important}
+.eclipse-arena .right .head:before{background:linear-gradient(135deg,#f5d4a1,#b76c45 65%,#4e2929)!important}
+.eclipse-arena .blade{top:42px!important;right:-2px!important;width:8px!important;height:112px!important;border-radius:8px!important;background:linear-gradient(90deg,#496b79,#effff9 42%,#9cdbd3 70%,#355d6b)!important;box-shadow:0 0 10px #cafff0aa,0 0 22px #9af9e055!important;transform:rotate(29deg)!important}
+.eclipse-arena .right .blade{left:-2px!important;right:auto!important;transform:rotate(-29deg)!important;background:linear-gradient(90deg,#714d42,#fff1cf 45%,#c98560)!important}
+.eclipse-arena .fighter:before{content:"";position:absolute;z-index:-1;bottom:18px;left:5%;width:90%;height:25px;border-radius:50%;background:#010a0caa;filter:blur(8px)}
+.eclipse-arena .fighter b{display:inline-block;padding:4px 10px;border:1px solid #c8f7d355;border-radius:99px;background:#071b20bb;backdrop-filter:blur(6px);font-size:10px;letter-spacing:1.5px}
+.eclipse-arena .right b{border-color:#ffb9a255}
+.eclipse-arena .fighter.cast-left{animation:dashLeft .72s cubic-bezier(.2,.8,.2,1)!important}
+.eclipse-arena .fighter.cast-right{animation:dashRight .72s cubic-bezier(.2,.8,.2,1)!important}
+.eclipse-arena .fighter.evade{animation:phaseDodge .62s ease-in-out!important}
+.eclipse-arena .fighter.hit{animation:impactRecoil .48s ease-in-out!important}
+.eclipse-arena .fighter.cast-left .blade,.eclipse-arena .fighter.cast-right .blade{animation:bladeArc .58s ease-in-out!important}
+.eclipse-arena .fighter.guardpose .avatar:after{content:"";position:absolute;inset:-22px -18px;border:2px solid #a7f7ff;border-radius:48% 52% 44% 56%;background:radial-gradient(circle,#9ffbff18,transparent 70%);box-shadow:0 0 15px #5ceaff, inset 0 0 22px #72edff88;animation:wardBloom .72s ease-out}
+#fx-layer{z-index:7!important}
+.fx{font-size:clamp(42px,10vw,76px)!important;text-shadow:0 0 15px currentColor,0 0 35px currentColor;filter:drop-shadow(0 0 10px currentColor)!important}
+.fx-label{font-size:clamp(10px,2.5vw,14px)!important;padding:5px 9px;border-radius:99px;background:#07151bdc;border:1px solid #e7ffe866;backdrop-filter:blur(5px)}
+.fx.projectile{animation:spellProjectile .72s cubic-bezier(.2,.8,.3,1) forwards}
+.fx.impact{animation:impactFlash .5s ease-out forwards}
+.arena.screen-shake{animation:arenaShake .34s linear}
+.arena.spell-fire{box-shadow:inset 0 0 100px #ff6b2444,0 0 30px #ff7b3855!important}
+.arena.spell-ice{box-shadow:inset 0 0 100px #68dfff44,0 0 30px #68dfff55!important}
+.arena.spell-lightning{box-shadow:inset 0 0 100px #fff36a44,0 0 30px #fff36a55!important}
+.arena.spell-poison{box-shadow:inset 0 0 100px #9cff5444,0 0 30px #9cff5455!important}
+.arena.spell-shadow{box-shadow:inset 0 0 100px #a879ff55,0 0 30px #a879ff55!important}
+@keyframes orbPulse{0%,100%{transform:scale(.96);filter:brightness(.9)}50%{transform:scale(1.08);filter:brightness(1.25)}}
+@keyframes mistDrift{0%{transform:translateX(-12%)}50%{transform:translateX(12%)}100%{transform:translateX(-12%)}}
+@keyframes emberRise{0%{background-position:12px 110px,52px 160px}100%{background-position:12px -180px,52px -100px}}
+@keyframes idleBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(1.015)}}
+@keyframes dashLeft{0%,100%{transform:translateX(0) scale(1)}32%{transform:translateX(105px) scale(1.12)}58%{transform:translateX(80px) scale(1.08)}}
+@keyframes dashRight{0%,100%{transform:translateX(0) scale(1)}32%{transform:translateX(-105px) scale(1.12)}58%{transform:translateX(-80px) scale(1.08)}}
+@keyframes phaseDodge{0%,100%{transform:translateX(0) rotate(0);filter:blur(0)}35%{transform:translateX(-52px) rotate(-18deg);filter:blur(1px)}65%{transform:translateX(26px) rotate(10deg);filter:blur(0)}}
+@keyframes impactRecoil{0%,100%{transform:translateX(0)}25%{transform:translateX(-18px) rotate(-10deg)}55%{transform:translateX(13px) rotate(7deg)}}
+@keyframes bladeArc{0%,100%{transform:rotate(29deg)}42%{transform:rotate(118deg) scaleY(1.18)}}
+@keyframes wardBloom{0%{opacity:0;transform:scale(.45) rotate(-20deg)}45%{opacity:1;transform:scale(1.12) rotate(8deg)}100%{opacity:.18;transform:scale(1.3)}}
+@keyframes spellProjectile{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:1}80%{opacity:1;transform:translate(0,-10px) scale(1.35)}100%{opacity:0;transform:translate(0,-25px) scale(.5)}}
+@keyframes impactFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
+@keyframes arenaShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media(max-width:480px){.eclipse-arena .fighter{width:96px!important}.eclipse-arena .avatar{transform:scale(.83);transform-origin:bottom center}.eclipse-arena .left{left:2%!important}.eclipse-arena .right{right:2%!important}.ruin-left{left:9%}.ruin-right{right:9%}}
+@media(prefers-reduced-motion:reduce){.eclipse-arena *,#fx-layer *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
 </style></head><body><main><header class="brand"><b>FAIR ARENA</b><small>READ · REACT · COUNTER</small></header>
 <section id="menu" class="panel"><p class="center muted">SAVAŞ MODU</p><div class="grid"><button class="active" data-mode="duel" onclick="pick('duel')">⚔ 1'e 1</button><button data-mode="team" onclick="pick('team')">🛡 2'ye 2</button><button data-mode="tournament" onclick="pick('tournament')">🏆 Turnuva</button></div><input id="name" maxlength="18" value="Oyuncu" placeholder="Savaşçı adı"><div class="row" style="margin-top:9px"><button class="primary" onclick="start('ai')">AI ile oyna</button><button onclick="start('online')">Oda kur</button></div><div class="row" style="margin-top:9px"><input id="joincode" maxlength="6" inputmode="numeric" placeholder="6 haneli oda kodu"><button onclick="join()">Katıl</button></div><p class="muted center">Takım ve turnuva için 4 oyuncu gerekir. AI düellosu tek kişilik test modudur.</p></section>
-<section id="game" class="panel hidden"><div class="row"><span class="muted" id="mode"></span><span class="muted center" id="round"></span><span class="muted" id="count" style="text-align:right"></span></div><div id="room" class="center hidden"><p class="muted">DAVET KODU</p><div id="code" class="code"></div></div><div class="arena"><div id="fx-layer"></div><div class="fighter left" id="fighter-left"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="leftname">SEN</b></div><div class="fighter right" id="fighter-right"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="rightname">RAKİP</b></div></div><div class="score"><span id="sleft">0</span><span>PUAN</span><span id="sright">0</span></div><div class="status" id="status">Hamleni seç.</div><p class="muted center">SALDIRI · SAVUNMA · BÜYÜ</p><div class="actions">
+<section id="game" class="panel hidden"><div class="row"><span class="muted" id="mode"></span><span class="muted center" id="round"></span><span class="muted" id="count" style="text-align:right"></span></div><div id="room" class="center hidden"><p class="muted">DAVET KODU</p><div id="code" class="code"></div></div><div class="arena eclipse-arena"><div class="sky-orb"></div><div class="canopy canopy-left"></div><div class="canopy canopy-right"></div><div class="ruin ruin-left"></div><div class="ruin ruin-right"></div><div class="ground-rune"></div><div class="mist mist-one"></div><div class="mist mist-two"></div><div class="embers"></div><div id="fx-layer"></div><div class="fighter left" id="fighter-left"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="leftname">SEN</b></div><div class="fighter right" id="fighter-right"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="rightname">RAKİP</b></div></div><div class="score"><span id="sleft">0</span><span>PUAN</span><span id="sright">0</span></div><div class="status" id="status">Hamleni seç.</div><p class="muted center">SALDIRI · SAVUNMA · BÜYÜ</p><div class="actions">
 <button data-a="quick" onclick="move('quick')">⚔️ Hızlı saldırı<small>Seri vuruş</small></button><button data-a="heavy" onclick="move('heavy')">🪓 Ağır saldırı<small>Güçlü baskı</small></button><button data-a="feint" onclick="move('feint')">🌀 Sahte hamle<small>Rakibi yanılt</small></button><button data-a="parry" onclick="move('parry')">🛡️ Parry<small>Zamanlı savuşturma</small></button><button data-a="dodge" onclick="move('dodge')">💨 Sıyrılma<small>Ağır hamleden kaç</small></button><button data-a="guard" onclick="move('guard')">🔰 Kalkan<small>Hasarı karşıla</small></button><button data-a="fire" onclick="move('fire')">🔥 Ateş büyüsü<small>Alan baskısı</small></button><button data-a="ice" onclick="move('ice')">❄️ Buz büyüsü<small>Yavaşlatma</small></button><button data-a="lightning" onclick="move('lightning')">⚡ Yıldırım<small>Hızlı kesme</small></button><button data-a="poison" onclick="move('poison')">☠️ Zehir<small>Zamanla etki</small></button><button data-a="shadow" onclick="move('shadow')">🌑 Gölge<small>Yanıltma ve pusu</small></button></div><div class="muted center" id="last" style="margin:12px"></div><button style="width:100%" onclick="location.reload()">Ana menü</button></section><div class="foot">FAIR ARENA · ADAPTIVE MIND COMBAT</div></main>
 <script>
 let g=null,mt='duel',seenRound=0;const $=x=>document.getElementById(x);
 const FX={quick:['⚔️','KESİK!'],heavy:['💥','AĞIR DARBE!'],feint:['🌀','SAHTE HAMLE'],parry:['🛡️','SAVUŞTURMA!'],dodge:['💨','SIYRILDI!'],guard:['🔰','KALKAN!'],fire:['🔥','ATEŞ BÜYÜSÜ!'],ice:['❄️','BUZ BÜYÜSÜ!'],lightning:['⚡','YILDIRIM!'],poison:['☠️','ZEHİR!'],shadow:['🌑','GÖLGE!']};
-function triggerFx(action,side='left'){const f=$(side==='left'?'fighter-left':'fighter-right'),layer=$('fx-layer');if(!f||!layer)return;f.classList.remove('cast-left','cast-right','evade','guardpose','hit');void f.offsetWidth;const defensive=['dodge','guard','parry'].includes(action);f.classList.add(action==='dodge'?'evade':action==='guard'||action==='parry'?'guardpose':side==='left'?'cast-left':'cast-right');const [glyph,label]=FX[action]||['✨','HAMLE!'];const el=document.createElement('div');el.className='fx '+action;el.textContent=glyph;el.style.left=side==='left'?'34%':'66%';el.style.top=defensive?'48%':'55%';layer.appendChild(el);const tx=document.createElement('div');tx.className='fx-label';tx.textContent=label;tx.style.left=side==='left'?'34%':'66%';tx.style.top='34%';layer.appendChild(tx);setTimeout(()=>{el.remove();tx.remove();f.classList.remove('cast-left','cast-right','evade','guardpose','hit')},950)}
-function animateResolved(x){if(!x||!x.last_result||x.round===seenRound)return;seenRound=x.round;const choices=x.last_result.plans||{};Object.keys(choices).forEach(id=>{const side=id===x.you?'left':'right';triggerFx(choices[id],side)})}
+function triggerFx(action,side='left'){
+ const f=$(side==='left'?'fighter-left':'fighter-right'),layer=$('fx-layer'),arena=document.querySelector('.arena');
+ if(!f||!layer||!arena)return;
+ f.classList.remove('cast-left','cast-right','evade','guardpose','hit');void f.offsetWidth;
+ const defensive=['dodge','guard','parry'].includes(action);
+ f.classList.add(action==='dodge'?'evade':action==='guard'||action==='parry'?'guardpose':side==='left'?'cast-left':'cast-right');
+ const [glyph,label]=FX[action]||['✦','HAMLE!'];
+ const spell=['fire','ice','lightning','poison','shadow'].includes(action);
+ if(spell){arena.classList.remove('spell-fire','spell-ice','spell-lightning','spell-poison','spell-shadow');arena.classList.add('spell-'+action);setTimeout(()=>arena.classList.remove('spell-'+action),900)}
+ const el=document.createElement('div');el.className='fx '+action+(spell?' projectile':'');el.textContent=glyph;
+ el.style.left=side==='left'?'35%':'65%';el.style.top=spell?'49%':'57%';layer.appendChild(el);
+ const tx=document.createElement('div');tx.className='fx-label';tx.textContent=label;tx.style.left=side==='left'?'35%':'65%';tx.style.top='30%';layer.appendChild(tx);
+ if(!defensive){const trail=document.createElement('div');trail.className='fx impact';trail.textContent='✧';trail.style.left='50%';trail.style.top='53%';layer.appendChild(trail);arena.classList.remove('screen-shake');void arena.offsetWidth;arena.classList.add('screen-shake');setTimeout(()=>arena.classList.remove('screen-shake'),380)}
+ setTimeout(()=>{el.remove();tx.remove();f.classList.remove('cast-left','cast-right','evade','guardpose','hit')},1000);
+}
+function animateResolved(x){if(!x||!x.last_result||x.last_result.round===seenRound)return;seenRound=x.last_result.round;const choices=x.last_result.plans||{},reactions=x.last_result.reactions||{};Object.keys(choices).forEach(id=>{const side=id===x.you?'left':'right';triggerFx(choices[id],side)});Object.keys(reactions).forEach(id=>{const side=id===x.you?'left':'right';setTimeout(()=>triggerFx(reactions[id]==='ward'?'guard':reactions[id],side),220)});if((x.last_result.outcomes||[]).some(o=>o.winner))setTimeout(()=>{const loser=(x.last_result.outcomes||[]).find(o=>o.loser);if(loser){const side=loser.loser===x.you?'left':'right';const f=$(side==='left'?'fighter-left':'fighter-right');if(f){f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit')}}},360)}
 function pick(x){mt=x;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===x))}
 async function api(u,d){let r=await fetch(u,{method:d?'POST':'GET',headers:d?{'Content-Type':'application/json'}:{},body:d?JSON.stringify(d):undefined}),j=await r.json();if(!r.ok)throw Error(j.error||'Hata');return j}
 function show(x){g=x;$('menu').classList.add('hidden');$('game').classList.remove('hidden');$('mode').textContent=x.match_label;$('room').classList.toggle('hidden',!x.code);$('code').textContent=x.code||'';render()}
