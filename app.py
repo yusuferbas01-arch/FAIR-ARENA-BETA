@@ -121,7 +121,10 @@ def action():
   if kind=="plan":
    if s["phase"]!="plan" or p in s["plans"]:return jsonify(error="Karar penceresi kapalı veya kararın alındı."),409
    cost={"fire":22,"ice":18,"lightning":20,"poison":16,"shadow":18}.get(a,0)
+   stamina_cost={"quick":8,"heavy":24,"feint":10}.get(a,0)
    if s["resources"][p]["mana"]<cost:return jsonify(error="Mana yetersiz. Başka hamle seç."),409
+   if s["resources"][p]["stamina"]<stamina_cost:return jsonify(error="Dayanıklılık yetersiz. Daha hafif bir hamle seç."),409
+   s["resources"][p]["mana"]-=cost;s["resources"][p]["stamina"]-=stamina_cost
    s["plans"][p]=a;s["telegraphs"][p]=TELEGRAPHS[a]
    if s["mode"]=="ai":
     ai="ARENA-AI";hist=s.setdefault("history",{}).setdefault(p,[]);last=hist[-1] if hist else None

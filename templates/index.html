@@ -108,7 +108,7 @@ const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['count
   const reacting=g.phase==='react',mine=reacting?g.your_reaction:g.your_plan;
   $('mind-phase').textContent=g.winner?'Maç tamamlandı':g.waiting?'Oyuncular bekleniyor':reacting?'KARŞILIK PENCERESİ · Rakibin hazırlığını oku':'GİZLİ KARAR · Hamleni rakibinden sakla';
   $('telegraph').innerHTML=Object.values(g.telegraphs||{}).map(t=>'◈ '+t).join('<br>')||'Rakibin hareketini gözlemle.';
-  $('resource').textContent='Mana '+g.resources.mana+' / 100　·　Dayanıklılık '+g.resources.stamina+' / 100';
+  $('resource').textContent='Mana '+g.resources.mana+' / 100　·　Dayanıklılık '+g.resources.stamina+' / 100　·　İçgörü '+(g.insight||0)+' / 5';
   document.querySelectorAll('[data-a]').forEach(b=>b.disabled=!!g.winner||g.waiting||reacting||!!g.your_plan);
   const list=$('reaction-list');list.innerHTML='';
   if(reacting&&!g.your_reaction&&!g.winner){REACTS.forEach(([id,ico,label])=>{const b=document.createElement('button');b.textContent=ico+' '+label;b.onclick=()=>react(id);list.appendChild(b)})}
