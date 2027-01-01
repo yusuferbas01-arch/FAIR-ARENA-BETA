@@ -41,7 +41,7 @@ def resolve(s):
   res["mana"]=min(100,res["mana"]+12-(cost if plan in ("fire","ice","lightning","poison","shadow") else 0))
   res["stamina"]=min(100,res["stamina"]+15-(cost if plan in ("quick","heavy") else 0))
   res["mana"]=max(0,res["mana"]);res["stamina"]=max(0,res["stamina"])
- s["last_result"]={"outcomes":outcomes,"plans":s["plans"].copy(),"reactions":s["reactions"].copy(),"labels":{k:ACTIONS[v] for k,v in s["plans"].items()},"text":" · ".join(o["text"] for o in outcomes) or "Tur tamamlandı"}
+ s["last_result"]={"round":s["round"],"outcomes":outcomes,"plans":s["plans"].copy(),"reactions":s["reactions"].copy(),"labels":{k:ACTIONS[v] for k,v in s["plans"].items()},"text":" · ".join(o["text"] for o in outcomes) or "Tur tamamlandı"}
  for o in outcomes:
   if o["winner"]:s["scores"][o["winner"]]+=1
  if s["match_type"]=="team":
