@@ -23,13 +23,31 @@ jobs:
             echo "$f $(stat -c%s "$f") bytes"
           done
           upload_file() {
-            local file="$1"
-            local path="$2"
-            local encoded
-            encoded="$(base64 -w0 "$file")"
-            jq -n --arg message "Import rigged FAIR ARENA model: $(basename "$file")" --arg content "$encoded" --arg branch "main" '{message:$message,content:$content,branch:$branch}' > /tmp/payload.json
-            curl -fsS -X PUT               -H "Accept: application/vnd.github+json"               -H "Authorization: Bearer $GH_TOKEN"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/$REPO/contents/$path"               --data-binary @/tmp/payload.json >/tmp/upload-result.json
-            jq -r '.content.path + " committed"' /tmp/upload-result.json
+            python - "$1" "$2" "$REPO" "$GH_TOKEN" <<'PY'
+          import base64, json, os, sys, urllib.request
+          filename, path, repo, token = sys.argv[1:]
+          with open(filename, "rb") as f:
+              encoded = base64.b64encode(f.read()).decode("ascii")
+          body = json.dumps({
+              "message": "Import rigged FAIR ARENA asset: " + os.path.basename(filename),
+              "content": encoded,
+              "branch": "main"
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/repos/" + repo + "/contents/" + path,
+              data=body,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": "Bearer " + token,
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "Content-Type": "application/json"
+              },
+              method="PUT"
+          )
+          with urllib.request.urlopen(req, timeout=90) as response:
+              result = json.load(response)
+          print(result["content"]["path"] + " committed")
+          PY
           }
           upload_file /tmp/fair-models/KnightCaptain.glb static/models/KnightCaptain.glb
           upload_file /tmp/fair-models/Priestess.glb static/models/Priestess.glb
@@ -41,4 +59,4 @@ jobs:
           Source catalogue: https://gobkit.com/api/free
           Models are included in this game under the CC0 dedication.
           EOF
-          upload_file /tmp/fair-models/ASSET_LICENSE.txt static/models/ASSET_LICENSE.txt
+
