@@ -27,6 +27,52 @@
 @media(max-width:480px){.fighter.cast-left{animation-name:lungeLsmall}.fighter.cast-right{animation-name:lungeRsmall}}
 @keyframes lungeLsmall{0%,100%{transform:translateX(0)}35%,65%{transform:translateX(38px) scale(1.08)}}
 @keyframes lungeRsmall{0%,100%{transform:translateX(0)}35%,65%{transform:translateX(-38px) scale(1.08)}}
+
+/* FAIR ARENA 2.5D ENCHANTED FOREST SCENE */
+:root{font-family:system-ui,-apple-system,sans-serif;background:#07131a;color:#f5f8ff}
+body{padding:10px;background:radial-gradient(ellipse at 50% -15%,#376b70 0,#142c32 38%,#07131a 78%);min-height:100vh}
+main{max-width:900px}
+.brand{padding:14px 8px 18px}.brand b{font-size:clamp(25px,6vw,38px);letter-spacing:5px;color:#eaffdc;text-shadow:0 0 18px #80f2b8,0 4px 12px #000}.brand small{color:#a8e8ce;letter-spacing:3px}
+.panel{background:linear-gradient(145deg,#142d31ed,#101c28f5 72%);border:1px solid #78b99a66;box-shadow:0 18px 50px #0008,inset 0 1px #ffffff12;border-radius:20px}
+button,input{border:1px solid #77a99466;background:linear-gradient(145deg,#29464a,#182e36);box-shadow:inset 0 1px #ffffff15,0 4px 12px #0003}
+button{transition:transform .16s,border-color .16s,filter .16s}button:active{transform:translateY(2px) scale(.98)}button.primary{background:linear-gradient(135deg,#d9ff9a,#7dd9a8);color:#10251d;box-shadow:0 0 20px #9ef3a544}
+.grid button.active,.actions button.active{border-color:#d8ff9b;box-shadow:0 0 0 1px #d8ff9b,0 0 18px #b9f98b44}
+.arena{height:clamp(330px,62vw,470px);isolation:isolate;border:1px solid #9be6c58a;border-radius:18px;overflow:hidden;position:relative;margin:14px 0;background:
+radial-gradient(ellipse at 50% 34%,#f5e7a455 0 2%,transparent 25%),
+radial-gradient(ellipse at 50% 48%,#b6e5b51c 0 14%,transparent 48%),
+linear-gradient(180deg,#162c48 0%,#386b75 30%,#769b78 55%,#315b43 73%,#172f2a 100%);
+box-shadow:inset 0 -35px 55px #061a18aa,inset 0 0 55px #06131c99,0 12px 28px #0008}
+.arena:before{content:"";position:absolute;z-index:0;inset:0;transform:none;background:
+radial-gradient(ellipse at 50% 42%,#fff6c866 0 1%,transparent 3%),
+linear-gradient(78deg,transparent 0 34%,#f6f0b51b 35%,transparent 42% 58%,#d4f7c51b 59%,transparent 66%),
+radial-gradient(ellipse at 7% 40%,#071a1c 0 11%,transparent 12%),
+radial-gradient(ellipse at 92% 35%,#0a2020 0 13%,transparent 14%),
+linear-gradient(180deg,transparent 0 48%,#193b2e66 49%,#10271f99 100%),
+repeating-linear-gradient(90deg,transparent 0 9%,#d5efbd0b 9.2% 9.5%,transparent 10% 19%)}
+.arena:after{content:"✦ THE ENCHANTED GROVE ✦";z-index:5;top:12px;color:#e6ffd9;text-shadow:0 2px 9px #061b18,0 0 15px #b6ffcc;font-size:10px;letter-spacing:3px}
+.arena{perspective:900px}
+.arena .fighter{z-index:3;bottom:48px;width:112px;filter:drop-shadow(0 14px 9px #06120f99)}
+.arena .fighter:after{content:"";position:absolute;z-index:-1;left:14%;right:14%;bottom:23px;height:22px;border-radius:50%;background:#06140d99;filter:blur(9px)}
+.arena .avatar{height:142px;width:90px;transform:rotateX(2deg);filter:drop-shadow(0 0 10px #b3e7db55)}
+.arena .head{top:2px;left:31px;width:30px;height:32px;border:2px solid #372d2a;background:radial-gradient(circle at 40% 35%,#ffe0bc,#c98f70);box-shadow:inset -5px -3px 0 #865d53}
+.arena .head:before{content:"";position:absolute;left:-5px;top:-7px;width:36px;height:18px;border-radius:80% 40% 20% 20%;background:linear-gradient(130deg,#d7e7e9,#6e9caa 70%,#274b5b);clip-path:polygon(0 0,100% 0,83% 70%,65% 48%,47% 100%,34% 48%,12% 80%)}
+.arena .head:after{content:"";position:absolute;left:8px;top:15px;width:13px;height:3px;border-radius:50%;background:#4b302b}
+.arena .torso{top:31px;left:20px;width:51px;height:67px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(90deg,#203d58,#72b7bb 42%,#24435c 72%,#132a3c);filter:drop-shadow(0 0 4px #8ce8dc88)}
+.arena .torso:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#d9ffff55 48%,transparent 56%),linear-gradient(90deg,transparent 45%,#0b1d2c99 46% 53%,transparent 54%)}
+.arena .right .head:before{background:linear-gradient(130deg,#f0d7a5,#a45b35 70%,#4d2b28)}
+.arena .right .torso{background:linear-gradient(90deg,#431e30,#c65d55 43%,#702d36 72%,#2a1827);filter:drop-shadow(0 0 6px #ff9b6a77)}
+.arena .blade{top:34px;right:3px;width:6px;height:100px;border-radius:8px;background:linear-gradient(90deg,#557c87,#f5ffff 48%,#8ac9ce);box-shadow:0 0 9px #b7ffff99;transform:rotate(34deg)}
+.arena .right .blade{left:3px;right:auto;transform:rotate(-34deg);background:linear-gradient(90deg,#704d44,#fff1d7 48%,#cf9a71)}
+.arena .fighter b{font-size:11px;letter-spacing:1px;color:#f4ffe8;text-shadow:0 2px 5px #000,0 0 9px #000}
+.arena .left{left:8%}.arena .right{right:8%}
+.arena #fx-layer{z-index:4}
+.arena:has(.fighter.cast-left),.arena:has(.fighter.cast-right){filter:saturate(1.18)}
+.status{color:#dfffaa;text-shadow:0 0 10px #a9ff7955}
+.score{color:#edffd8;text-shadow:0 2px 10px #0008}
+.muted{color:#b6d0c7}
+.foot{color:#7da99a}
+@media(min-width:600px){.arena .left{left:20%}.arena .right{right:20%}}
+@media(max-width:420px){.arena .fighter{width:90px}.arena .avatar{transform:scale(.88);transform-origin:bottom center}.arena .left{left:4%}.arena .right{right:4%}}
 </style></head><body><main><header class="brand"><b>FAIR ARENA</b><small>READ · REACT · COUNTER</small></header>
 <section id="menu" class="panel"><p class="center muted">SAVAŞ MODU</p><div class="grid"><button class="active" data-mode="duel" onclick="pick('duel')">⚔ 1'e 1</button><button data-mode="team" onclick="pick('team')">🛡 2'ye 2</button><button data-mode="tournament" onclick="pick('tournament')">🏆 Turnuva</button></div><input id="name" maxlength="18" value="Oyuncu" placeholder="Savaşçı adı"><div class="row" style="margin-top:9px"><button class="primary" onclick="start('ai')">AI ile oyna</button><button onclick="start('online')">Oda kur</button></div><div class="row" style="margin-top:9px"><input id="joincode" maxlength="6" inputmode="numeric" placeholder="6 haneli oda kodu"><button onclick="join()">Katıl</button></div><p class="muted center">Takım ve turnuva için 4 oyuncu gerekir. AI düellosu tek kişilik test modudur.</p></section>
 <section id="game" class="panel hidden"><div class="row"><span class="muted" id="mode"></span><span class="muted center" id="round"></span><span class="muted" id="count" style="text-align:right"></span></div><div id="room" class="center hidden"><p class="muted">DAVET KODU</p><div id="code" class="code"></div></div><div class="arena"><div id="fx-layer"></div><div class="fighter left" id="fighter-left"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="leftname">SEN</b></div><div class="fighter right" id="fighter-right"><div class="avatar"><div class="head"></div><div class="torso"></div><div class="blade"></div></div><b id="rightname">RAKİP</b></div></div><div class="score"><span id="sleft">0</span><span>PUAN</span><span id="sright">0</span></div><div class="status" id="status">Hamleni seç.</div><p class="muted center">SALDIRI · SAVUNMA · BÜYÜ</p><div class="actions">
