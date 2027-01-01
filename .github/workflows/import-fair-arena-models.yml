@@ -1,0 +1,46 @@
+name: Import FAIR ARENA 3D fighters
+on:
+  push:
+    paths:
+      - ".github/workflows/import-fair-arena-models.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and validate CC0 GLB models
+        run: |
+          set -euo pipefail
+          mkdir -p static/models
+          curl -fL --retry 3 --retry-delay 2 "https://gobkit.com/freebies/human003/KnightCaptain.glb" -o static/models/KnightCaptain.glb
+          curl -fL --retry 3 --retry-delay 2 "https://gobkit.com/freebies/human003/Priestess.glb" -o static/models/Priestess.glb
+          for f in static/models/*.glb; do
+            test "$(stat -c%s "$f")" -gt 100000
+            test "$(head -c 4 "$f")" = "glTF"
+            echo "$f $(stat -c%s "$f") bytes"
+          done
+          cat > static/models/ASSET_LICENSE.txt <<'EOF'
+          FAIR ARENA character assets
+          KnightCaptain.glb and Priestess.glb
+          Source: Gobkit Free Character Pack Vol.3
+          License: CC0 1.0 Universal (public domain)
+          Source catalogue: https://gobkit.com/api/free
+          Models are included in this game under the CC0 dedication.
+          EOF
+      - name: Commit downloaded models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/models/KnightCaptain.glb static/models/Priestess.glb static/models/ASSET_LICENSE.txt
+          if git diff --cached --quiet; then
+            echo "Models already imported"
+            exit 0
+          fi
+          git commit -m "Add rigged FAIR ARENA fighter assets"
+          git push
