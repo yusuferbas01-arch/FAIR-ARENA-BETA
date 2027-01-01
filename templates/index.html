@@ -181,6 +181,7 @@ repeating-linear-gradient(90deg,transparent 0 9%,#d5efbd0b 9.2% 9.5%,transparent
 <script>
 let g=null,mt='duel',seenRound=0;const $=x=>document.getElementById(x);
 const FX={quick:['⚔️','KESİK!'],heavy:['💥','AĞIR DARBE!'],feint:['🌀','SAHTE HAMLE'],parry:['🛡️','SAVUŞTURMA!'],dodge:['💨','SIYRILDI!'],guard:['🔰','KALKAN!'],fire:['🔥','ATEŞ BÜYÜSÜ!'],ice:['❄️','BUZ BÜYÜSÜ!'],lightning:['⚡','YILDIRIM!'],poison:['☠️','ZEHİR!'],shadow:['🌑','GÖLGE!']};
+const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['counter','⚔️','Karşı saldırı'],['ward','✨','Büyü boz'],['brace','🔰','Darbeyi karşıla']];
 function triggerFx(action,side='left'){
  const f=$(side==='left'?'fighter-left':'fighter-right'),layer=$('fx-layer'),arena=document.querySelector('.arena');
  if(window.FAIR3D)window.FAIR3D.play(action,side);
