@@ -296,6 +296,14 @@ def action():
                 if last == act:
                     choices.extend(["dodge","counter"])
                 ai_plan = random.choice([v for v in choices if v in ACTIONS])
+                ai_mana = MANA_COST.get(ai_plan,0)
+                ai_stamina = STAMINA_COST.get(ai_plan,0)
+                if s["resources"][ai]["mana"] < ai_mana or s["resources"][ai]["stamina"] < ai_stamina:
+                    ai_plan = "quick"
+                    ai_mana = 0
+                    ai_stamina = STAMINA_COST["quick"]
+                s["resources"][ai]["mana"] -= ai_mana
+                s["resources"][ai]["stamina"] = max(0,s["resources"][ai]["stamina"]-ai_stamina)
                 s["plans"][ai] = ai_plan
                 s["telegraphs"][ai] = TELEGRAPHS[ai_plan]
                 s["phase"] = "react"; s["deadline"] = time.time()+8
