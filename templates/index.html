@@ -207,41 +207,64 @@ async function join(){try{show(await api('/api/join',{code:$('joincode').value,n
 async function move(a){triggerFx(a,'left');try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a});render()}catch(e){$('status').textContent=e.message}}
 async function poll(){if(!g||g.mode!=='online'||g.winner)return;try{g=await api('/api/state/'+g.game_id+'?player='+g.you);render()}catch(e){}if(g&&!g.winner)setTimeout(poll,1000)}
 
-/* ADAPTIVE MIND COMBAT CLIENT */
-const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['counter','⚔️','Karşı saldırı'],['ward','✨','Büyü boz'],['brace','🔰','Darbeyi karşıla']];
+/* FAIR ARENA — unified in-battle command deck */
 (function(){
- const arena=document.querySelector('.arena'),actions=document.querySelector('.actions');
- const panel=document.createElement('section');panel.className='panel';panel.id='mind-panel';
- panel.innerHTML='<b>🧠 ADAPTIVE MIND COMBAT</b><p class="muted" id="mind-phase">Gizli kararını ver.</p><div id="telegraph" class="muted"></div><div id="resource" class="muted"></div><div id="reaction-list" class="grid"></div>';
- actions.after(panel);
- const dock=document.createElement('div');dock.className='battle-dock';dock.id='battle-dock';
- const tabs=document.createElement('div');tabs.className='battle-tabs';
- tabs.innerHTML='<button type="button" class="active" data-tab="attack">⚔️ Saldırı</button><button type="button" data-tab="defense">🛡️ Savunma</button><button type="button" data-tab="magic">✨ Büyü</button>';
- dock.appendChild(tabs);dock.appendChild(actions);const mind=document.createElement('div');mind.id='mind-slot';dock.appendChild(mind);document.getElementById('game').appendChild(dock);
- const mindPanel=document.createElement('section');mindPanel.className='panel';mindPanel.id='mind-panel';
- mindPanel.innerHTML='<b>🧠 TAKTİK EKRANI</b><p class="muted" id="mind-phase">Gizli kararını ver.</p><div id="telegraph" class="muted"></div><div id="resource" class="muted"></div><div id="reaction-list" class="grid"></div>';
- mind.appendChild(mindPanel);
- function setTab(tab){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));actions.querySelectorAll('[data-a]').forEach(b=>b.hidden=b.dataset.group!==tab)}
- tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));setTab('attack');
+ const game=document.getElementById('game');
+ const actions=document.querySelector('.actions');
+ if(!game||!actions)return;
+ const oldPanel=document.getElementById('mind-panel');
+ if(oldPanel)oldPanel.remove();
+ const dock=document.createElement('section');
+ dock.className='battle-dock';
+ dock.id='battle-dock';
+ dock.innerHTML='<div class="dock-heading"><b>⚔ SAVAŞ KONTROL MERKEZİ</b><span>Hamle · Karşı hamle · Kaynaklar</span></div><div class="command-groups"><section class="command-group"><h3>⚔ SALDIRI & STRATEJİ</h3><div class="command-grid" id="attack-commands"></div></section><section class="command-group"><h3>🛡 SAVUNMA</h3><div class="command-grid" id="defense-commands"></div></section><section class="command-group"><h3>✨ ELEMENT BÜYÜLERİ</h3><div class="command-grid" id="magic-commands"></div></section></div><section class="tactical-panel" id="mind-panel"><div class="tactical-title"><b>🧠 TAKTİK & RAKİP OKUMA</b><span id="mind-phase">Gizli kararını ver.</span></div><div id="telegraph" class="telegraph">Rakibin hareketini gözlemle.</div><div class="resource-grid"><div><label>MANA</label><div class="meter"><i id="mana-meter"></i></div><strong id="mana-value">100 / 100</strong></div><div><label>DAYANIKLILIK</label><div class="meter"><i id="stamina-meter"></i></div><strong id="stamina-value">100 / 100</strong></div><div><label>İÇGÖRÜ</label><div class="meter insight"><i id="insight-meter"></i></div><strong id="insight-value">0 / 5</strong></div></div><div class="reaction-heading">RAKİBİN HAMLESİNE KARŞILIK VER</div><div id="reaction-list" class="reaction-grid"></div></section>';
+ const groups={attack:document.getElementById('attack-commands'),defense:document.getElementById('defense-commands'),magic:document.getElementById('magic-commands')};
+ [...actions.querySelectorAll('[data-a]')].forEach(button=>{
+  const group=button.dataset.group;
+  (groups[group]||groups.attack).appendChild(button);
+ });
+ actions.remove();
+ const last=document.getElementById('last');
+ game.insertBefore(dock,last||game.lastElementChild);
+ const css=document.createElement('style');
+ css.textContent=`
+ .battle-dock{position:sticky;bottom:0;z-index:30;margin:12px -4px -4px;padding:12px 10px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b1c23f5,#061218fa);border:1px solid #8bd8b366;border-radius:18px;box-shadow:0 -12px 34px #0009;backdrop-filter:blur(16px);max-height:57vh;overflow:auto;overscroll-behavior:contain}
+ .dock-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 10px;color:#e7ffdc}.dock-heading b{font-size:13px;letter-spacing:1px}.dock-heading span{font-size:10px;color:#a9c9bd}
+ .command-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.command-group{min-width:0;padding:8px;border:1px solid #78b99a44;border-radius:13px;background:#10242a}.command-group h3{font-size:10px;letter-spacing:.5px;margin:0 0 7px;color:#d9f5d9;min-height:25px}
+ .command-grid{display:grid;grid-template-columns:1fr;gap:6px}.command-grid button{min-width:0;width:100%;min-height:48px;padding:7px 6px;text-align:left;font-size:11px;line-height:1.2;overflow-wrap:anywhere}.command-grid button small{display:block;font-size:9px;line-height:1.25;margin-top:3px;color:#b9d0c7}
+ .tactical-panel{margin-top:9px;padding:10px;border:1px solid #8bd8b355;border-radius:13px;background:linear-gradient(135deg,#142e32,#0c1d26)}.tactical-title{display:flex;justify-content:space-between;gap:8px;align-items:center}.tactical-title b{font-size:12px;color:#e4ffdb}.tactical-title span{font-size:10px;color:#c4e8ce;text-align:right}
+ .telegraph{margin:8px 0;padding:8px 9px;border-left:3px solid #d9ef83;border-radius:7px;background:#07171d;font-size:11px;color:#d7e8dc;line-height:1.4}
+ .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.resource-grid label{display:block;font-size:9px;color:#a9c9bd;letter-spacing:1px}.resource-grid strong{display:block;font-size:10px;margin-top:4px;color:#e8f8e7}.meter{height:6px;background:#071218;border-radius:9px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#75d6a0,#d9ff9a);border-radius:9px}.meter.insight i{background:linear-gradient(90deg,#a98cff,#e4c8ff)}
+ .reaction-heading{font-size:10px;letter-spacing:1px;color:#c9e8d4;margin:10px 0 6px}.reaction-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.reaction-grid button{min-width:0;min-height:39px;padding:6px 3px;font-size:10px;line-height:1.2}.reaction-grid:empty:after{content:'Karşı hamle penceresi açıldığında seçenekler burada belirecek.';font-size:10px;color:#8faea3;grid-column:1/-1}
+ #last{padding:8px 4px;font-size:11px;line-height:1.4}
+ @media(max-width:520px){.battle-dock{max-height:59vh;margin-left:-3px;margin-right:-3px;padding:9px 7px calc(9px + env(safe-area-inset-bottom))}.command-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.command-group{padding:6px 5px}.command-group h3{font-size:9px;min-height:24px}.command-grid button{font-size:10px;min-height:47px;padding:6px 4px}.command-grid button small{font-size:8px}.reaction-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dock-heading span{display:none}}
+ @media(min-width:760px){.battle-dock{position:relative;max-height:none;overflow:visible}.command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-grid button{min-height:58px}}
+ `;
+ document.head.appendChild(css);
  window.move=async function(a){try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a,kind:'plan'});render()}catch(e){$('status').textContent=e.message}};
  window.react=async function(a){try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a,kind:'react'});render()}catch(e){$('status').textContent=e.message}};
- const oldRender=window.render;
+ const baseRender=window.render;
  window.render=function(){
-  oldRender();
+  baseRender();
   if(!g)return;
   const reacting=g.phase==='react';
-  $('mind-phase').textContent=g.winner?'Maç tamamlandı':g.waiting?'Oyuncular bekleniyor':reacting?'KARŞILIK PENCERESİ · Rakibin hazırlığını oku':'GİZLİ KARAR · Hamleni rakibinden sakla';
-  $('telegraph').textContent=Object.values(g.telegraphs||{}).map(t=>'◈ '+t).join(' · ')||'Rakibin hareketini gözlemle.';
-  $('resource').textContent='Mana '+g.resources.mana+' / 100　·　Dayanıklılık '+g.resources.stamina+' / 100　·　İçgörü '+(g.insight||0)+' / 5';
-  document.querySelectorAll('[data-a]').forEach(b=>b.disabled=!!g.winner||g.waiting||reacting||!!g.your_plan);
+  $('mind-phase').textContent=g.winner?'MAÇ TAMAMLANDI':g.waiting?'OYUNCULAR BEKLENİYOR':reacting?'KARŞILIK PENCERESİ · Rakibin niyetini oku':g.your_plan?'GİZLİ HAMLE KİLİTLENDİ':'GİZLİ KARAR · Hamleni seç';
+  const signals=Object.values(g.telegraphs||{});
+  $('telegraph').textContent=signals.length?signals.map(t=>'◈ '+t).join(' · '):'Rakibin hareketini gözlemle; görünen işaretler kesin hamleyi değil, olası niyeti anlatır.';
+  const mana=Math.max(0,Math.min(100,Number(g.resources?.mana)||0));
+  const stamina=Math.max(0,Math.min(100,Number(g.resources?.stamina)||0));
+  const insight=Math.max(0,Math.min(5,Number(g.insight)||0));
+  $('mana-meter').style.width=mana+'%';$('mana-value').textContent=mana+' / 100';
+  $('stamina-meter').style.width=stamina+'%';$('stamina-value').textContent=stamina+' / 100';
+  $('insight-meter').style.width=(insight*20)+'%';$('insight-value').textContent=insight+' / 5';
+  document.querySelectorAll('#battle-dock [data-a]').forEach(b=>{b.disabled=!!g.winner||g.waiting||reacting||!!g.your_plan});
   const list=$('reaction-list');list.innerHTML='';
-  if(reacting&&!g.your_reaction&&!g.winner){REACTS.forEach(([id,ico,label])=>{const b=document.createElement('button');b.textContent=ico+' '+label;b.onclick=()=>react(id);list.appendChild(b)})}
+  if(reacting&&!g.your_reaction&&!g.winner){REACTS.forEach(([id,ico,label])=>{const b=document.createElement('button');b.type='button';b.textContent=ico+' '+label;b.onclick=()=>react(id);list.appendChild(b)})}
   else if(reacting&&g.your_reaction){list.textContent='Karşı hamlen alındı. Rakip bekleniyor…'}
   else if(g.your_plan){list.textContent='Gizli kararın kilitlendi. Rakip seçimini tamamlıyor…'}
   $('status').textContent=g.winner?'🏆 Kazanan: '+g.winner:g.waiting?'Diğer oyuncular bekleniyor…':reacting?'Rakibin hazırlığını gör ve karşılığını seç.':g.your_plan?'Gizli kararın alındı.':'Hamleni gizlice seç.';
-  if(g.last_result&&g.last_result.round!==window._shownResult){window._shownResult=g.last_result.round;const outcomes=g.last_result.outcomes||[];outcomes.forEach(o=>{if(o.winner)triggerFx(g.last_result.plans[o.winner]||'quick',o.winner===g.you?'left':'right')})}
  };
-})();
+})();;
 </script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
