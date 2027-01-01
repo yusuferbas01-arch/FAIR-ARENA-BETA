@@ -90,4 +90,33 @@ async function start(mode){try{if(mode==='ai'&&mt!=='duel')throw Error('AI şu a
 async function join(){try{show(await api('/api/join',{code:$('joincode').value,name:$('name').value}));poll()}catch(e){alert(e.message)}}
 async function move(a){triggerFx(a,'left');try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a});render()}catch(e){$('status').textContent=e.message}}
 async function poll(){if(!g||g.mode!=='online'||g.winner)return;try{g=await api('/api/state/'+g.game_id+'?player='+g.you);render()}catch(e){}if(g&&!g.winner)setTimeout(poll,1000)}
-</script></body></html>
+
+<script>
+/* ADAPTIVE MIND COMBAT CLIENT */
+const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['counter','⚔️','Karşı saldırı'],['ward','✨','Büyü boz'],['brace','🔰','Darbeyi karşıla']];
+(function(){
+ const arena=document.querySelector('.arena'),actions=document.querySelector('.actions');
+ const panel=document.createElement('section');panel.className='panel';panel.id='mind-panel';
+ panel.innerHTML='<b>🧠 ADAPTIVE MIND COMBAT</b><p class="muted" id="mind-phase">Gizli kararını ver.</p><div id="telegraph" class="muted"></div><div id="resource" class="muted"></div><div id="reaction-list" class="grid"></div>';
+ actions.after(panel);
+ const oldMove=window.move;
+ window.move=async function(a){try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a,kind:'plan'});render()}catch(e){$('status').textContent=e.message}};
+ window.react=async function(a){try{g=await api('/api/action',{game_id:g.game_id,player:g.you,action:a,kind:'react'});render()}catch(e){$('status').textContent=e.message}};
+ const oldRender=window.render;
+ window.render=function(){
+  oldRender();
+  if(!g)return;
+  const reacting=g.phase==='react',mine=reacting?g.your_reaction:g.your_plan;
+  $('mind-phase').textContent=g.winner?'Maç tamamlandı':g.waiting?'Oyuncular bekleniyor':reacting?'KARŞILIK PENCERESİ · Rakibin hazırlığını oku':'GİZLİ KARAR · Hamleni rakibinden sakla';
+  $('telegraph').innerHTML=Object.values(g.telegraphs||{}).map(t=>'◈ '+t).join('<br>')||'Rakibin hareketini gözlemle.';
+  $('resource').textContent='Mana '+g.resources.mana+' / 100　·　Dayanıklılık '+g.resources.stamina+' / 100';
+  document.querySelectorAll('[data-a]').forEach(b=>b.disabled=!!g.winner||g.waiting||reacting||!!g.your_plan);
+  const list=$('reaction-list');list.innerHTML='';
+  if(reacting&&!g.your_reaction&&!g.winner){REACTS.forEach(([id,ico,label])=>{const b=document.createElement('button');b.textContent=ico+' '+label;b.onclick=()=>react(id);list.appendChild(b)})}
+  else if(reacting&&g.your_reaction){list.textContent='Karşı hamlen alındı. Rakip bekleniyor…'}
+  else if(g.your_plan){list.textContent='Gizli kararın kilitlendi. Rakip seçimini tamamlıyor…'}
+  $('status').textContent=g.winner?'🏆 Kazanan: '+g.winner:g.waiting?'Diğer oyuncular bekleniyor…':reacting?'Rakibin hazırlığını gör ve karşılığını seç.':g.your_plan?'Gizli kararın alındı.':'Hamleni gizlice seç.';
+  if(g.last_result&&g.last_result.round!==window._shownResult){window._shownResult=g.last_result.round;const outcomes=g.last_result.outcomes||[];outcomes.forEach(o=>{if(o.winner)triggerFx(g.last_result.plans[o.winner]||'quick',o.winner===g.you?'left':'right')})}
+ };
+})();
+</script></script></body></html>
