@@ -246,7 +246,7 @@ const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['count
 
   const scene=new T.Scene();scene.background=new T.Color(0x08131d);scene.fog=new T.FogExp2(0x132a2a,.022);
   const camera=new T.PerspectiveCamera(40,1,.1,90);
-  camera.position.set(0,4.6,13.6);camera.lookAt(0,1.12,0);
+  camera.position.set(0,5.35,17.2);camera.lookAt(0,1.18,0);
   scene.add(new T.HemisphereLight(0xcceeff,0x111b17,1.85));
   const key=new T.DirectionalLight(0xd9eaff,3.25);key.position.set(-5,10,7);key.castShadow=true;
   key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-9;key.shadow.camera.right=9;key.shadow.camera.top=9;key.shadow.camera.bottom=-9;scene.add(key);
@@ -274,10 +274,19 @@ const REACTS=[['parry','🛡️','Savuştur'],['dodge','💨','Kaçın'],['count
   }
   const trunkMat=new T.MeshStandardMaterial({color:0x292e2a,roughness:1});
   const leafMats=[0x164536,0x1d5743,0x245d49].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
-  for(let i=0;i<26;i++){
-   const a=i*Math.PI*2/26,x=Math.cos(a)*9.6,z=Math.sin(a)*8.3,h=3.2+(i%5)*.5;
-   const trunk=new T.Mesh(new T.CylinderGeometry(.17,.36,h,8),trunkMat);trunk.position.set(x,h/2,z);trunk.castShadow=true;scene.add(trunk);
-   for(let j=0;j<3;j++){const crown=new T.Mesh(new T.IcosahedronGeometry(1.05+(i%3)*.18,1),leafMats[(i+j)%3]);crown.position.set(x+(j-1)*.35,h*.72+j*.48,z);crown.scale.set(1.25,1.18,1.05);crown.castShadow=true;scene.add(crown)}
+  // Keep the near half of the arena completely clear: trees belong behind the fighters.
+  // A distant back-arc canopy frames the platform without crossing the camera sightline.
+  for(let i=0;i<17;i++){
+   const a=Math.PI+(i/16)*Math.PI;
+   const x=Math.cos(a)*(10.8+(i%3)*.65),z=Math.sin(a)*(10.2+(i%4)*.55);
+   const h=2.35+(i%4)*.32;
+   const trunk=new T.Mesh(new T.CylinderGeometry(.11,.22,h,8),trunkMat);
+   trunk.position.set(x,h/2,z);trunk.castShadow=true;scene.add(trunk);
+   for(let j=0;j<2;j++){
+    const crown=new T.Mesh(new T.IcosahedronGeometry(.72+(i%3)*.09,1),leafMats[(i+j)%3]);
+    crown.position.set(x+(j-.5)*.22,h*.78+j*.3,z);
+    crown.scale.set(1.05,1.0,.92);crown.castShadow=true;scene.add(crown);
+   }
   }
   for(const x of [-4.7,4.7]){
    const base=new T.Mesh(new T.CylinderGeometry(.18,.34,.85,12),new T.MeshStandardMaterial({color:0x69533f,metalness:.65,roughness:.4}));base.position.set(x,.72,-1.9);scene.add(base);
