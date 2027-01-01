@@ -128,7 +128,7 @@ def action():
    s["plans"][p]=a;s["telegraphs"][p]=TELEGRAPHS[a]
    if s["mode"]=="ai":
     ai="ARENA-AI";hist=s.setdefault("history",{}).setdefault(p,[]);last=hist[-1] if hist else None
-    counters={"quick":"heavy","heavy":"dodge","fire":"ice","ice":"lightning","lightning":"guard","poison":"ward","shadow":"ward","guard":"feint"}
+    counters={"quick":"heavy","heavy":"dodge","fire":"ice","ice":"lightning","lightning":"guard","poison":"ice","shadow":"feint","guard":"feint","feint":"quick","parry":"heavy","dodge":"lightning"}
     candidates=[counters.get(last,"quick"),"feint","shadow","parry","lightning"]
     s["plans"][ai]=random.choice(candidates);s["telegraphs"][ai]=TELEGRAPHS[s["plans"][ai]]
     s["phase"]="react";s["deadline"]=time.time()+8
